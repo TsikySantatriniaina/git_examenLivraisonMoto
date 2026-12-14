@@ -2,6 +2,19 @@ SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS coop_livraison CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE coop_livraison;
 
+-- Le script est rejouable : il supprime d'abord les tables existantes (enfants avant parents).
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS tournee;
+DROP TABLE IF EXISTS panne;
+DROP TABLE IF EXISTS versement_minimum;
+DROP TABLE IF EXISTS parametre_salaire;
+DROP TABLE IF EXISTS trajet;
+DROP TABLE IF EXISTS zone;
+DROP TABLE IF EXISTS depot;
+DROP TABLE IF EXISTS livreur;
+DROP TABLE IF EXISTS moto;
+SET FOREIGN_KEY_CHECKS = 1;
+
 CREATE TABLE moto (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     immatriculation VARCHAR(20) NOT NULL UNIQUE,

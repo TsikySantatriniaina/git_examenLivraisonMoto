@@ -34,7 +34,7 @@
 | 5. Pannes et disponibilité | 5/5 |
 | 6. Salaire des livreurs | 7/7 |
 | 7. Application web (Flight MVC) | 7/7 |
-| 8. Finalisation | 0/5 |
+| 8. Finalisation | 3/5 |
 ---
 
 ## 0. Préparation
@@ -134,11 +134,11 @@ Livrable : `sql/requetes.sql` contient les requêtes numérotées du sujet.
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [] | Application testée de bout en bout avec le jeu de données | | À faire | À valider sur MySQL |
-| [] | Dépôt propre : scripts SQL, schéma et README | | À faire | Vérifier les fichiers avant rendu |
-| [] | README : installation, identifiants de test, répartition du travail | | À faire | Compléter les informations de test si nécessaire |
-| [] | Dernier commit poussé avant l'heure limite | | À faire | Action Git à effectuer par le binôme |
-| [] | Les deux membres savent expliquer toutes les requêtes | | À faire | Révision commune |
+| [x] | Application testée de bout en bout avec le jeu de données | Binôme | Fait | 13 pages en HTTP 200, saisies valides et refusées, panne sur deux mois (12 % + 12 %), historique des salaires vérifié (voir README) |
+| [x] | Dépôt propre : scripts SQL, schéma et README | Binôme | Fait | `create_tables.sql` rejouable (DROP TABLE IF EXISTS) ; `insert_data.sql`, `requetes.sql`, `docs/` vérifiés |
+| [x] | README : installation, identifiants de test, répartition du travail | Binôme | Fait | Ajout de `cp config_sample.php config.php`, des identifiants de test, de la répartition et du dépannage |
+| [ ] | Dernier commit poussé avant l'heure limite | | À faire | `git add -A && git commit && git push` ; si le push est refusé en HTTPS, utiliser un token personnel GitHub ou une clé SSH |
+| [ ] | Les deux membres savent expliquer toutes les requêtes | | À faire | Révision commune de `sql/requetes.sql` et des modèles `app/models/` |
 
 ---
 
@@ -147,5 +147,5 @@ Livrable : `sql/requetes.sql` contient les requêtes numérotées du sujet.
 | Date | Travail réalisé | Difficultés rencontrées | Prochaine étape |
 |---|---|---|---|
 | 14/12/2026 | Revue du projet, ajout de `sql/requetes.sql`, harmonisation du README et du TODO | Tests réels MySQL restant à exécuter | Tester l'application de bout en bout |
-| | | | |
+| 14/12/2026 | Tests de bout en bout (pages, saisies, pannes, salaires), `create_tables.sql` rendu rejouable, README complété | `insert_data.sql` seul n'est pas rejouable (à lancer après `create_tables.sql`) ; push GitHub à refaire | Commit, push, révision des requêtes à deux |
 | | | | |
