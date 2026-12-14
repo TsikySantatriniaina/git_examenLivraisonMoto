@@ -19,7 +19,7 @@
 | Étudiant 2 : numéro étudiant | ETU004963 |
 | Étudiant 2 : user Git | fenosoaandriantsilavo-cell |
 | SGBD choisi | MySQL |
-| Lien du dépôt Git | https://github.com/tsikyniainasantatra-byte/examenLivraison |
+| Lien du dépôt Git | https://github.com/TsikySantatriniaina/git_examenLivraisonMoto |
 | Date de mise à jour | 14/12/2026 |
 
 ## Avancement global
@@ -79,8 +79,8 @@
 | [x] | Formulaire : date et heure de début | Tsiky | Fait | `datetime-local` |
 | [x] | Formulaire : date et heure de fin | Raissa | Fait | `datetime-local` |
 | [x] | Formulaire : montant de la recette | Raissa | Fait | Valeur numérique positive ou nulle |
-| [x] | Formulaire : montant du carburant | Tsiky | Fait | Valeur numérique positive ou nulle |
-| [x] | Contrôle des dates et des chevauchements moto/livreur | Raissa | Fait | Fin après début, moto et livreur non déjà occupés |
+| [x] | Formulaire : montant du carburant | Raissa | Fait | Valeur numérique positive ou nulle |
+| [x] | Contrôle des dates et des chevauchements moto/livreur | Tsiky | Fait | Fin après début, moto et livreur non déjà occupés |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
@@ -89,8 +89,8 @@
 | [x] | 1. Liste par jour des motos et du livreur | Tsiky | Fait | `TourneeModel::listeParJour()` |
 | [x] | 1.a Kilomètres effectués | Tsiky | Fait | Somme des distances des trajets |
 | [x] | 1.b Montant recette | Raissa | Fait | Somme des recettes |
-| [x] | 1.c Montant carburant | Raissa | Fait | Somme du carburant |
-| [x] | 2. Bénéfice total par moto | Tsiky | Fait | Recette − carburant |
+| [x] | 1.c Montant carburant | Tsiky | Fait | Somme du carburant |
+| [x] | 2. Bénéfice total par moto | Raissa | Fait | Recette − carburant |
 | [x] | 3. Bénéfice total par jour | Tsiky | Fait | Regroupement par date de début |
 | [x] | 4. Tournées les plus rentables par jour | Raissa | Fait | Classement journalier, ex æquo conservés |
 
@@ -134,11 +134,11 @@ Livrable : `sql/requetes.sql` contient les requêtes numérotées du sujet.
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Application testée de bout en bout avec le jeu de données | | À faire | À valider sur MySQL |
-| [ ] | Dépôt propre : scripts SQL, schéma et README | | À faire | Vérifier les fichiers avant rendu |
-| [ ] | README : installation, identifiants de test, répartition du travail | | À faire | Compléter les informations de test si nécessaire |
-| [ ] | Dernier commit poussé avant l'heure limite | | À faire | Action Git à effectuer par le binôme |
-| [ ] | Les deux membres savent expliquer toutes les requêtes | | À faire | Révision commune |
+| [] | Application testée de bout en bout avec le jeu de données | | À faire | À valider sur MySQL |
+| [] | Dépôt propre : scripts SQL, schéma et README | | À faire | Vérifier les fichiers avant rendu |
+| [] | README : installation, identifiants de test, répartition du travail | | À faire | Compléter les informations de test si nécessaire |
+| [] | Dernier commit poussé avant l'heure limite | | À faire | Action Git à effectuer par le binôme |
+| [] | Les deux membres savent expliquer toutes les requêtes | | À faire | Révision commune |
 
 ---
 
