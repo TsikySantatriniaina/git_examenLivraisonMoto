@@ -2,19 +2,6 @@ SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS coop_livraison CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE coop_livraison;
 
--- Le script est rejouable : il supprime d'abord les tables existantes (enfants avant parents).
-SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS tournee;
-DROP TABLE IF EXISTS panne;
-DROP TABLE IF EXISTS versement_minimum;
-DROP TABLE IF EXISTS parametre_salaire;
-DROP TABLE IF EXISTS trajet;
-DROP TABLE IF EXISTS zone;
-DROP TABLE IF EXISTS depot;
-DROP TABLE IF EXISTS livreur;
-DROP TABLE IF EXISTS moto;
-SET FOREIGN_KEY_CHECKS = 1;
-
 CREATE TABLE moto (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     immatriculation VARCHAR(20) NOT NULL UNIQUE,
@@ -64,6 +51,10 @@ CREATE TABLE tournee (
     CONSTRAINT fk_tournee_livreur FOREIGN KEY (livreur_id) REFERENCES livreur(id),
     CONSTRAINT fk_tournee_trajet  FOREIGN KEY (trajet_id)  REFERENCES trajet(id)
 );
+-- Accélère les rapports par jour et le contrôle de chevauchement moto / livreur
+CREATE INDEX idx_tournee_debut   ON tournee (date_debut);
+CREATE INDEX idx_tournee_moto    ON tournee (moto_id, date_debut);
+CREATE INDEX idx_tournee_livreur ON tournee (livreur_id, date_debut);
 
 -- 3. Pannes : période d'indisponibilité d'une moto
 CREATE TABLE panne (
@@ -74,6 +65,7 @@ CREATE TABLE panne (
     CONSTRAINT ck_panne_dates CHECK (date_fin IS NULL OR date_fin >= date_debut),
     CONSTRAINT fk_panne_moto FOREIGN KEY (moto_id) REFERENCES moto(id)
 );
+CREATE INDEX idx_panne_moto ON panne (moto_id, date_debut);
 
 -- 4. Paramètres du salaire (historisés)
 -- Versement minimum propre à chaque moto
@@ -85,6 +77,7 @@ CREATE TABLE versement_minimum (
     CONSTRAINT ck_vm_montant CHECK (montant >= 0),
     CONSTRAINT fk_vm_moto FOREIGN KEY (moto_id) REFERENCES moto(id)
 );
+CREATE INDEX idx_vm_moto_effet ON versement_minimum (moto_id, date_effet);
 
 -- Pourcentages du salaire : taux_haut (25 %) si versement >= minimum, taux_bas (8 %) sinon
 CREATE TABLE parametre_salaire (
@@ -95,3 +88,4 @@ CREATE TABLE parametre_salaire (
     CONSTRAINT ck_ps_taux_haut CHECK (taux_haut BETWEEN 0 AND 100),
     CONSTRAINT ck_ps_taux_bas  CHECK (taux_bas  BETWEEN 0 AND 100)
 );
+CREATE INDEX idx_ps_effet ON parametre_salaire (date_effet);

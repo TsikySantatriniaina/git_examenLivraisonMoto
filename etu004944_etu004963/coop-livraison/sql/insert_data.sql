@@ -1,6 +1,17 @@
 SET NAMES utf8mb4;
 USE coop_livraison;
 
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE tournee;
+TRUNCATE TABLE panne;
+TRUNCATE TABLE versement_minimum;
+TRUNCATE TABLE parametre_salaire;
+TRUNCATE TABLE trajet;
+TRUNCATE TABLE zone;
+TRUNCATE TABLE depot;
+TRUNCATE TABLE livreur;
+TRUNCATE TABLE moto;
+SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO moto (immatriculation, modele) VALUES
 ('1234 TAA','Honda CG125'),
